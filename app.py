@@ -36,7 +36,7 @@ def preparar(archivo):
 st.set_page_config(page_title='Clasificador de residuos', page_icon='♻️')
 st.title('♻️ Clasificador de residuos')
 st.write('Sube o toma una foto de un residuo y el modelo (MobileNetV2 con transferencia de aprendizaje) '
-         'indica su material: cartón, vidrio, metal, papel, plástico o basura general.')
+         'indicará su material: cartón, vidrio, metal, papel, plástico o basura general.')
 
 origen = st.radio('Imagen', ['Subir archivo', 'Usar la cámara'], horizontal=True)
 archivo = (st.file_uploader('Foto del residuo', type=['jpg', 'jpeg', 'png', 'webp'])
@@ -57,5 +57,7 @@ if archivo is not None:
     tabla = pd.DataFrame({'Probabilidad': probs}, index=[NOMBRES[c] for c in CLASES]).sort_values('Probabilidad')
     col2.bar_chart(tabla, horizontal=True)
 
-st.caption('Proyecto integrador · Maestría en Ciencia de Datos · Redes Neuronales y Aprendizaje Profundo. '
+st.caption('Maestría en Ciencia de Datos - UAP · Redes Neuronales y Aprendizaje Profundo. Proyecto integrador · '
            'Dataset: Garbage Classification (Kaggle).')
+st.caption('Autores: Alfredo Herrera, Carlos Guerrero, Luis Arhuide @ 2026')
+
